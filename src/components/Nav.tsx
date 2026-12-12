@@ -7,6 +7,7 @@ const links = [
   ["For markets", "/#markets"],
   ["How it works", "/#how"],
   ["Developers", "/#developers"],
+  ["Help Center", "/help/"],
 ];
 
 export default function Nav() {

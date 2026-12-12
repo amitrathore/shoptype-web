@@ -1,9 +1,9 @@
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
-import { legalMetadata, legalOperator } from "@/lib/site";
+import { pageMetadata, legalOperator } from "@/lib/site";
 
 const description =
   "Terms for using Shoptype’s website, workspace, APIs, and seller integration services.";
-export const metadata = legalMetadata(
+export const metadata = pageMetadata(
   "Terms of Service",
   description,
   "/terms/",

@@ -17,6 +17,7 @@ const groups = [
     title: "Resources",
     links: [
       ["How it works", "/#how"],
+      ["Help Center", "/help/"],
       ["Agentic commerce", "/#agentic"],
       ["Connect a coding agent", "https://app.shoptype.com/mcp-guide.md"],
       ["Shoptype Protocol", "https://app.shoptype.com/shoptype-protocol.md"],

@@ -1,8 +1,9 @@
+export const siteOrigin = "https://shoptype.com";
 export const legalOperator = "Shoptype Global Corporation";
 export const contactEmail = "support@shoptype.com";
 export const legalUpdated = "November 4, 2026";
 
-export function legalMetadata(
+export function pageMetadata(
   title: string,
   description: string,
   path: string,
@@ -11,11 +12,11 @@ export function legalMetadata(
   return {
     title: pageTitle,
     description,
-    alternates: { canonical: `https://shoptype.com${path}` },
+    alternates: { canonical: new URL(path, siteOrigin).href },
     openGraph: {
       title: pageTitle,
       description,
-      url: `https://shoptype.com${path}`,
+      url: new URL(path, siteOrigin).href,
       siteName: "Shoptype",
       type: "website" as const,
       images: [
