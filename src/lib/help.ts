@@ -85,6 +85,52 @@ export const helpGuides: HelpGuide[] = [
     next: [guide("Manage orders and refunds", "manage-orders"), guide("See the buyer journey", "buy-through-checkout")],
   },
   {
+    slug: "embed-checkout",
+    group: "Sell directly",
+    title: "Embed checkout on your website",
+    description: "Add a Buy button, a product card, or a pricing table to your own site.",
+    before: "Embedding is available to pilot businesses. You need a published service or digital good, access to your DNS settings, and a page where you can paste a script.",
+    steps: [
+      {
+        title: "Verify your website",
+        body: "In Sell → Products, open Embed checkout. Enter your website’s HTTPS address and select Add website. Copy the challenge into the DNS TXT record shown for your domain. Select Verify website once the record is available.",
+      },
+      {
+        title: "Choose your offer and copy the code",
+        body: "Select a layout and the products to display. Preview your offer, select Copy embed code, then paste it on your website. Buyers choose one item and pay in an inline form. Use the hosted cart for shipping or multi-item purchases.",
+      },
+      {
+        title: "Connect signed-in accounts if needed",
+        body: "For manual delivery, fulfill paid orders in Sell → Orders. To grant access automatically, choose Require sign-in through my app and have your developer set up the server connection. Test a purchase in Sandbox and check that the correct account receives access once.",
+        link: { label: "Server integration guide", href: "https://app.shoptype.com/checkout-guide.md" },
+      },
+    ],
+    next: [guide("Manage orders and refunds", "manage-orders"), guide("Sell subscriptions", "subscriptions")],
+  },
+  {
+    slug: "subscriptions",
+    group: "Sell directly",
+    title: "Sell monthly or annual subscriptions",
+    description: "Set up automatic renewals and give buyers a way to manage billing.",
+    before: "Subscriptions are available to pilot businesses. Connect the seller’s Stripe account and configure Stripe’s customer portal for invoices, payment updates, and end-of-period cancellation.",
+    steps: [
+      {
+        title: "Save the billing portal link",
+        body: "Open Sell → Subscriptions and save the Stripe portal login link for the current account and mode. Buyers can use Manage billing after checkout. Share the portal login link with buyers who need to return later.",
+      },
+      {
+        title: "Publish one plan per product",
+        body: "Under Products, add a new service or digital good. Select Monthly or Annual under Billing, enter the USD price per period and publish. Share the product page or use an embed if enabled. Each subscription checks out separately.",
+      },
+      {
+        title: "Track renewals and access",
+        body: "Review payment status, invoices and the paid-through date in Subscriptions. Grant access through the paid period. A failed renewal adds no time. Restore access after a successful payment. A scheduled cancellation preserves the paid period.",
+        tip: "Editing the price affects future subscribers. Unpublishing stops new sales. Manage existing subscriptions separately.",
+      },
+    ],
+    next: [guide("Embed checkout", "embed-checkout"), guide("Manage orders and refunds", "manage-orders")],
+  },
+  {
     slug: "manage-orders",
     group: "Sell directly",
     title: "Manage orders and refunds",
