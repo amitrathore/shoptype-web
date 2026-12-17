@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CommerceArt from "@/components/CommerceArt";
 export default function Developers() {
   return (
@@ -15,6 +16,9 @@ export default function Developers() {
             authorized coding agent through MCP.
           </p>
           <div className="developer-links">
+            <Link className="text-link" href="/help/developer-quickstart/">
+              Developer quickstart →
+            </Link>
             <a
               className="text-link"
               href="https://app.shoptype.com/mcp-guide.md"

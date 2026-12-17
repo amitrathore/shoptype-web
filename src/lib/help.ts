@@ -1,27 +1,31 @@
 type HelpLink = { label: string; href: string };
-type HelpStep = { title: string; body: string; tip?: string; link?: HelpLink };
-type HelpGroup = "Get oriented" | "Sell directly" | "Sell in a market" | "Run a market" | "Build an integration";
+type HelpStep = { title: string; body: string; example?: string; tip?: string; link?: HelpLink };
+type HelpGroup = "Get oriented" | "Sell directly" | "Sell in a market" | "Launch and operate a marketplace" | "Developers and AI agents";
 
 type HelpGuide = {
   slug: string;
   group: HelpGroup;
   title: string;
   description: string;
+  flow?: [string, string][];
   before: string;
   steps: HelpStep[];
   next: HelpLink[];
 };
 
 export const helpGroups: HelpGroup[] = [
-  "Get oriented", "Sell directly", "Sell in a market", "Run a market", "Build an integration",
+  "Get oriented", "Sell directly", "Sell in a market", "Launch and operate a marketplace", "Developers and AI agents",
 ];
 
 export const helpPath = (slug: string) => `/help/${slug}/`;
 
+const guide = (label: string, slug: string) => ({ label, href: helpPath(slug) });
+const checkout = { label: "Checkout API and signed events", href: "https://app.shoptype.com/checkout-guide.md" };
+const launch = { label: "Apply to launch a market", href: "/#launch" };
+const developer = guide("Developer quickstart", "developer-quickstart");
 const app = { label: "Open Shoptype", href: "https://app.shoptype.com/" };
 const protocol = { label: "Read the Shoptype Protocol", href: "https://app.shoptype.com/shoptype-protocol.md" };
 const mcp = { label: "Read the full MCP guide", href: "https://app.shoptype.com/mcp-guide.md" };
-const guide = (label: string, slug: string) => ({ label, href: helpPath(slug) });
 
 export const helpGuides: HelpGuide[] = [
   {
@@ -29,11 +33,11 @@ export const helpGuides: HelpGuide[] = [
     group: "Get oriented",
     title: "Choose how to use Shoptype",
     description: "Find the right path for your business, product, or market.",
-    before: "Think about where customers will buy and how you’ll deliver what they purchase.",
+    before: "Start with where people will buy. Shoptype can host your first sale, bring your products into a marketplace, or help you run a marketplace of your own.",
     steps: [
       {
         title: "Sell directly with a checkout link",
-        body: "Choose Shoptype Checkout if you want to share a link for a service, digital good, or physical product. Shoptype hosts the product page, cart, checkout, and order status. You receive payments through your connected Stripe account and fulfill the orders.",
+        body: "You can start without a store or a market membership. Choose Shoptype Checkout if you want to share a link for a service, digital good, or physical product. Shoptype hosts the product page, cart, checkout, and order status. You receive payments through your connected Stripe account and fulfill the orders.",
         link: guide("Set up Shoptype Checkout", "set-up-checkout"),
       },
       {
@@ -42,13 +46,18 @@ export const helpGuides: HelpGuide[] = [
         link: guide("Connect a product with the Bridge", "connect-a-product"),
       },
       {
-        title: "Operate an agentic market",
+        title: "Connect a market you own",
         body: "A market is where people or authorized AI agents discover and buy products. In Manage Markets, owners can connect their market, review sellers, and approve each integration for testing and launch.",
         link: guide("Connect and run a market", "run-a-market"),
       },
       {
+        title: "Launch a new marketplace",
+        body: "Bring an idea, such as a market for design tools. Apply to work with the Shoptype team on the buyer experience, seller onboarding and first live order.",
+        link: guide("Plan a marketplace launch", "launch-a-market"),
+      },
+      {
         title: "Check which business and market you’re working in",
-        body: "Your sign-in identifies you. A business profile represents the seller business you’re working for. A seller seat is your permission to sell in a particular market. Market ownership gives you operator access. Check the email in the header and the selected business profile or market before making changes.",
+        body: "Shoptype uses Intergraph, a shared sign-in service, to identify you and check which markets you can manage. A business profile represents the seller business you’re working for. A seller seat is your permission to sell in a particular market. Market ownership gives you operator access. Check the email in the header and the selected business profile or market before making changes.",
         tip: "If an invitation or workspace is missing, check that you signed in with the invited email or the account that owns the market.",
       },
     ],
@@ -59,7 +68,7 @@ export const helpGuides: HelpGuide[] = [
     group: "Sell directly",
     title: "Set up Shoptype Checkout",
     description: "Create a product, connect Stripe, and test a checkout link you can share.",
-    before: "Have a business name, a product description and one-time USD price, and access to the seller’s Stripe account. Use a Shoptype workspace marked test mode and a Stripe Sandbox account for practice.",
+    before: "Have a business name, a product description and USD price, and access to the seller’s Stripe account. Use a Shoptype workspace marked test mode and a Stripe Sandbox account for practice.",
     steps: [
       {
         title: "Select your business in Sell",
@@ -73,7 +82,7 @@ export const helpGuides: HelpGuide[] = [
       },
       {
         title: "Create and publish a product",
-        body: "In Products, choose Add product. Enter the name, description, product type, and price. For a physical good, enter the countries you ship to and a flat shipping fee. Choose Save product, then Publish checkout link. Use Open shareable product page to check and copy the link. Unpublish checkout link takes it out of sale.",
+        body: "In Products, choose Add product. Enter the name, description, product type, and price. For a physical good, enter the countries you ship to and a flat shipping fee. For a service or digital good, choose one-time billing or follow the subscription guide for recurring billing. Choose Save product, check the saved price, then Publish checkout link. Use Open shareable product page to check and copy the link. Unpublish checkout link takes it out of sale.",
         tip: "If publishing is unavailable, confirm the selected business is connected to Stripe in Payments.",
       },
       {
@@ -82,27 +91,33 @@ export const helpGuides: HelpGuide[] = [
         tip: "Share the live product link with real customers. Before sending it out, confirm the public product details, shipping terms, and the account receiving payment.",
       },
     ],
-    next: [guide("Manage orders and refunds", "manage-orders"), guide("See the buyer journey", "buy-through-checkout")],
+    next: [guide("Embed checkout", "embed-checkout"), guide("Sell subscriptions", "subscriptions"), guide("Manage orders and refunds", "manage-orders"), guide("See the buyer journey", "buy-through-checkout")],
   },
   {
     slug: "embed-checkout",
     group: "Sell directly",
     title: "Embed checkout on your website",
     description: "Add a Buy button, a product card, or a pricing table to your own site.",
-    before: "Embedding is available to pilot businesses. You need a published service or digital good, access to your DNS settings, and a page where you can paste a script.",
+    before: "Every business using Shoptype Checkout can embed it. You need a published service or digital good, access to your DNS settings, and a page where you can paste a script.",
     steps: [
       {
         title: "Verify your website",
         body: "In Sell → Products, open Embed checkout. Enter your website’s HTTPS address and select Add website. Copy the challenge into the DNS TXT record shown for your domain. Select Verify website once the record is available.",
+        tip: "If verification fails, check the exact hostname, including www or any subdomain. Allow time for DNS to update. Verify your webhook site too if it uses a different origin.",
       },
       {
         title: "Choose your offer and copy the code",
-        body: "Select a layout and the products to display. Preview your offer, select Copy embed code, then paste it on your website. Buyers choose one item and pay in an inline form. Use the hosted cart for shipping or multi-item purchases.",
+        body: "Choose Buy button or Product card for a single offer, or Pricing table to compare several offers. Select the products to display. Preview your offer, select Copy embed code, then paste it on your website. Buyers choose one item and pay in an inline form. Use the hosted cart for shipping or multi-item purchases.",
       },
       {
         title: "Connect signed-in accounts if needed",
         body: "For manual delivery, fulfill paid orders in Sell → Orders. To grant access automatically, choose Require sign-in through my app and have your developer set up the server connection. Test a purchase in Sandbox and check that the correct account receives access once.",
-        link: { label: "Server integration guide", href: "https://app.shoptype.com/checkout-guide.md" },
+        link: developer,
+      },
+      {
+        title: "Check the purchase on your site",
+        body: "Load the page without query parameters. Confirm the price before paying in a test workspace. Check the website shown in Orders. If checkout fails to load, check your site’s script, frame and connection policies against the integration guide.",
+        link: checkout,
       },
     ],
     next: [guide("Manage orders and refunds", "manage-orders"), guide("Sell subscriptions", "subscriptions")],
@@ -112,7 +127,7 @@ export const helpGuides: HelpGuide[] = [
     group: "Sell directly",
     title: "Sell monthly or annual subscriptions",
     description: "Set up automatic renewals and give buyers a way to manage billing.",
-    before: "Subscriptions are available to pilot businesses. Connect the seller’s Stripe account and configure Stripe’s customer portal for invoices, payment updates, and end-of-period cancellation.",
+    before: "Every business using Shoptype Checkout can offer subscriptions for services and digital goods. Connect the seller’s Stripe account and configure Stripe’s customer portal for invoices, payment updates, and end-of-period cancellation.",
     steps: [
       {
         title: "Save the billing portal link",
@@ -120,11 +135,16 @@ export const helpGuides: HelpGuide[] = [
       },
       {
         title: "Publish one plan per product",
-        body: "Under Products, add a new service or digital good. Select Monthly or Annual under Billing, enter the USD price per period and publish. Share the product page or use an embed if enabled. Each subscription checks out separately.",
+        body: "Under Products, add a new service or digital good. Select Monthly or Annual under Billing, enter the USD price per period and publish. Share the product page or embed it on a verified website. Each subscription checks out separately.",
+      },
+      {
+        title: "Offer a credit pack alongside a monthly plan",
+        body: "For example, publish 100 AI credits for $5 as a one-time digital good and a Pro service for $20 per month. Display both in a pricing table. Your app credits the pack once or enables Pro through the paid period, depending on which offer the buyer chooses.",
+        link: developer,
       },
       {
         title: "Track renewals and access",
-        body: "Review payment status, invoices and the paid-through date in Subscriptions. Grant access through the paid period. A failed renewal adds no time. Restore access after a successful payment. A scheduled cancellation preserves the paid period.",
+        body: "Review payment status, invoices and the paid-through date in Subscriptions. Grant access through the paid period. A failed renewal adds no time. Restore access after a successful payment. For a scheduled cancellation, keep access until the paid-through date. If the buyer reactivates before then, refresh subscriptions and check that the scheduled end has cleared. Reactivation alone adds no extra paid time.",
         tip: "Editing the price affects future subscribers. Unpublishing stops new sales. Manage existing subscriptions separately.",
       },
     ],
@@ -148,7 +168,7 @@ export const helpGuides: HelpGuide[] = [
       },
       {
         title: "Handle a refund or dispute in Stripe",
-        body: "Find the payment in the seller’s connected Stripe account. Use Stripe to issue a full or partial refund under the applicable sales terms, or respond to a dispute. Refresh Orders in Shoptype to see the updated payment status.",
+        body: "Find the payment in the seller’s connected Stripe account. Use Stripe to issue a full or partial refund under the applicable sales terms, or respond to a dispute. Refresh Orders in Shoptype to see the updated payment status. Check the related invoice for a recurring payment and apply your own policy to any access or credits already delivered.",
         tip: "If Stripe shows the refund or dispute but the order hasn’t updated, record the order and Stripe payment references and contact Shoptype support. A refund and a delivery update are separate events.",
       },
     ],
@@ -159,7 +179,7 @@ export const helpGuides: HelpGuide[] = [
     group: "Sell directly",
     title: "Buy through Shoptype Checkout",
     description: "Add items to your cart, review what you’ll pay, and check your order.",
-    before: "Open the seller’s product link. Guest checkout is available.",
+    before: "Open the seller’s product link. Some embedded offers require you to sign in on the seller’s website.",
     steps: [
       {
         title: "Choose items from one seller",
@@ -168,6 +188,10 @@ export const helpGuides: HelpGuide[] = [
       {
         title: "Review shipping and the total",
         body: "For physical goods, choose an eligible destination. The cart can ship to countries supported by every physical item and uses the highest applicable flat shipping fee. Review the quote again if quantities, prices, or shipping change.",
+      },
+      {
+        title: "Buy a subscription separately",
+        body: "Check the amount and renewal interval on the product page. Subscribe separately from your cart. After payment, use Manage billing to open the seller’s billing portal. For guest purchases use the checkout email. If you cancel at period end, check the date your access ends.",
       },
       {
         title: "Pay and check order status",
@@ -186,7 +210,7 @@ export const helpGuides: HelpGuide[] = [
     steps: [
       {
         title: "Get seller access in the market",
-        body: "Use the market directory to apply or accept the market operator’s invitation with the invited email. After approval and any market setup, open the seller workspace for the market and confirm the business and seller seat.",
+        body: "Use the market directory to apply or accept the market operator’s invitation with the invited email. Approval records a decision. The market must also grant you a seller role. A coseller role alone doesn’t grant seller access. After setup, open the seller workspace for the market and confirm the business and seller seat.",
       },
       {
         title: "Connect payments and the product API",
@@ -223,7 +247,7 @@ export const helpGuides: HelpGuide[] = [
       {
         title: "Set the market price and save a revision",
         body: "Create the price through the market’s price tool if it supports that operation. Otherwise use the price reference from the seller’s Stripe account for that market and environment. In Sell → Markets, use Load hosted market integrations, select the integration and product, enter the market price reference, and choose Save market revision.",
-        tip: "Use a service or digital product for market checkout. Use a standalone checkout link for physical goods until the target market verifies checkout shipping support.",
+        tip: "This catalog connection supports one-time services and digital goods. Sell subscriptions and physical goods through standalone checkout.",
       },
       {
         title: "Test a market order and report delivery",
@@ -233,16 +257,57 @@ export const helpGuides: HelpGuide[] = [
     next: [guide("Connect an existing product with the Bridge", "connect-a-product"), guide("Manage orders and refunds", "manage-orders")],
   },
   {
+    slug: "launch-a-market",
+    group: "Launch and operate a marketplace",
+    title: "Launch a new agentic marketplace",
+    description: "Bring your community, choose your first sellers and work with Shoptype to launch a market where people and authorized AI agents can buy.",
+    before: "This is a guided launch with the Shoptype team. You can apply with an idea before you have a working market. The application starts a conversation. Creating a directory entry is a later step for an existing market.",
+    flow: [["Operator", "Sets market rules"], ["Shoptype", "Connects sellers"], ["Sellers", "Publish offers"], ["Buyers & agents", "Choose and buy"]],
+    steps: [
+      {
+        title: "Start with a buyer and a need",
+        body: "For example, a design community could help studios find image tools and buy generation credits. Choose one purchase to make easy and decide which actions an AI agent may take with a buyer’s permission.",
+      },
+      {
+        title: "Choose your first sellers",
+        body: "Invite a small group with complementary offers. Ask for one product, its price, a delivery method and a support contact from each. A seller can deliver manually or connect an existing product API.",
+      },
+      {
+        title: "Name the operator and agree on the rules",
+        body: "Identify the person or entity operating the market. Set seller eligibility, commission terms, payment responsibilities, delivery expectations and who handles refunds and disputes.",
+      },
+      {
+        title: "Apply for a guided launch",
+        body: "Share your audience, initial offers and what you need help building. Include any existing website or market software so the team can plan the work with you.",
+        link: launch,
+      },
+      {
+        title: "Prepare the market and buyer experience",
+        body: "Work with the launch team to arrange hosting, register ownership through Intergraph and connect a compatible market server. Plan the path from finding an offer to seeing a receipt, delivery status and support options.",
+      },
+      {
+        title: "Connect your market and invite sellers",
+        body: "Once the market appears in your account, connect it in Settings. Invite the first sellers, review applications and check each seller’s role, accepted terms, payments and product setup.",
+        link: guide("Connect and run an existing market", "run-a-market"),
+      },
+      {
+        title: "Rehearse the sale and open for business",
+        body: "Use an isolated test market to buy, confirm delivery, replay an event and test a refund. Check the evidence before activating the approved live integration. Have the seller publish the offer and follow the first real order from payment through delivery and market acknowledgment.",
+      },
+    ],
+    next: [launch, guide("Connect a seller’s product", "connect-a-product"), protocol],
+  },
+  {
     slug: "run-a-market",
-    group: "Run a market",
-    title: "Connect and run a market",
+    group: "Launch and operate a marketplace",
+    title: "Connect and run an existing market",
     description: "Bring sellers into your market and take each integration from application to activation.",
     before: "For an existing market, sign in as its owner and confirm that its backend supports Shoptype Protocol. If you’re starting a new market, use the guided launch application.",
     steps: [
       {
-        title: "Connect an existing market or apply to launch",
-        body: "In Manage Markets, select your market and open Settings. Expand the market server connection section and enter the server’s public address so Shoptype can verify the supported protocol and your access. If you’re launching a new market, use the guided application to tell Shoptype what you’re building.",
-        link: { label: "Apply to launch a market", href: "/#launch" },
+        title: "Connect your market server",
+        body: "In Manage Markets, select your market and open Settings. Expand the market server connection section and enter the server’s public address so Shoptype can verify the supported protocol and your access. If prompted, create the market directory entry in Settings. This controls how sellers find your existing market.",
+        link: guide("Starting from scratch? Launch a marketplace", "launch-a-market"),
       },
       {
         title: "Open applications or invite sellers",
@@ -265,19 +330,88 @@ export const helpGuides: HelpGuide[] = [
     next: [guide("Connect an existing product with the Bridge", "connect-a-product"), protocol],
   },
   {
+    slug: "developer-quickstart",
+    group: "Developers and AI agents",
+    title: "Developer quickstart",
+    description: "Choose a checkout link, embed a pricing table, automate SaaS access, connect a market or work with a coding agent.",
+    before: "For a direct sale, select your business in Sell, connect Stripe and publish a product. For a market sale, confirm your seller access with the operator. Use a test environment and matching Sandbox account for practice.",
+    flow: [["Your website", "Starts checkout"], ["Shoptype", "Checks payment"], ["Signed event", "Reaches your server"], ["Your app", "Grants access"]],
+    steps: [
+      {
+        title: "Share a hosted checkout link",
+        body: "For manual fulfillment, copy the published product page URL into your site’s Buy link. Shoptype hosts checkout and the receipt. Check payment in Sell → Orders before recording delivery.",
+        link: guide("Set up checkout", "set-up-checkout"),
+      },
+      {
+        title: "Embed checkout on a verified site",
+        body: "Verify your HTTPS origin in Products → Embed checkout. Paste the generated script into your page. A pricing table can show both a one-time AI credit pack and a monthly plan. Buyers check out one offer at a time.",
+        link: guide("Verify your domain and embed an offer", "embed-checkout"),
+      },
+      {
+        title: "Connect signed-in customers to your SaaS",
+        body: "Verify the webhook domain and open Connect my SaaS backend to issue credentials. Keep both keys on your server. Select Require sign-in through my app. In your POST /shoptype/session handler, authenticate the user, check CSRF protection and validate the offer. Use this server-side example with the signed-in user’s opaque ID and a verified origin.",
+        example: `// Node.js server, after authentication and product validation
+const response = await fetch(
+  "https://app.shoptype.com/api/checkout/v1/session",
+  {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + process.env.SHOPTYPE_APP_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      customer: user.id,
+      product: approvedProductId,
+      attemptId: request.body.attemptId,
+      origin: "https://app.example.com"
+    })
+  }
+)
+return new Response(response.body, {
+  status: response.status,
+  headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
+})`,
+        tip: "Keep the same attempt ID on retries. For signed-in billing, add data-portal to the embed and implement a same-origin route that verifies the customer and order before requesting a portal session.",
+        link: checkout,
+      },
+      {
+        title: "Grant access once per purchase",
+        body: "Verify Shoptype-Signature over the timestamp, a dot and the raw request body using the signing key and HMAC-SHA256. Check timestamp freshness and environment. Save the unique event ID and apply the benefit in one transaction before acknowledging. A receipt in the browser alone cannot authorize delivery.",
+        tip: "For payment.confirmed, grant the order once. For subscription.updated, keep the highest version and enforce paid_through locally. A failed renewal grants no extra time. Use the verification example in the API guide.",
+        link: checkout,
+      },
+      {
+        title: "Connect an existing API to a market",
+        body: "Use the Bridge when the market runs checkout. Map purchase and reversal events to your API. Return a stable receipt for a repeated delivery key. Market operators implementing a server can find the manifest and operations in the Shoptype Protocol.",
+        link: protocol,
+      },
+      {
+        title: "Ask a coding agent to inspect your project",
+        body: "Connect Codex or Claude Code through the Model Context Protocol (MCP) with a read-only developer token stored in your client’s secret settings. Try this prompt.",
+        example: "Inspect this application and the public Shoptype checkout guide at https://app.shoptype.com/checkout-guide.md. Use shoptype_account to confirm access. Recommend a hosted link, embed with signed delivery, or market Bridge. Identify the files, human setup steps and Sandbox tests needed. Do not read secrets, edit files or change any accounts.",
+        link: guide("Connect a coding agent", "use-a-coding-agent"),
+      },
+      {
+        title: "Test before going live",
+        body: "Check the correct seller, amount and buyer. Test a rejected signature and a duplicate event. Verify that a retry grants access only once. For recurring offers, test cancellation, reactivation and failed renewal. For market orders, also confirm the market received the delivery acknowledgment.",
+      },
+    ],
+    next: [checkout, mcp, protocol, guide("Connect a product with the Bridge", "connect-a-product")],
+  },
+  {
     slug: "use-a-coding-agent",
-    group: "Build an integration",
+    group: "Developers and AI agents",
     title: "Use a coding agent with Shoptype",
     description: "Let Codex, Claude Code, or another MCP client help configure and diagnose a seller integration.",
     before: "Sign in to Shoptype with the seller or market access you’ll need. Use a client that supports a remote MCP server with bearer authentication.",
     steps: [
       {
         title: "Create a developer token",
-        body: "Open Developer access in Shoptype. Name the token, choose read-only, seller, or seller plus operator access, and set an expiry. Copy the token when it appears and store it in the client’s secure settings. The token uses your existing workspace access.",
+        body: "Open Developer access in Shoptype. Name the token, choose read-only, seller, or seller plus operator access, and set an expiry. Copy the token when it appears and store it in the client’s secure settings. Start with read-only access. Tokens can expire earlier than their chosen duration if the underlying sign-in expires. Keep the token out of prompts and source code.",
       },
       {
         title: "Connect your client and check access",
-        body: "Configure the Shoptype MCP endpoint with the token using the full integration guide. Ask the agent to read the Shoptype integration guide and report which account, business, and market it can see. Use Sandbox data when setting up a new connection.",
+        body: "Connect to https://app.shoptype.com/mcp over Streamable HTTP with the token using the full integration guide. Ask the agent to read the Shoptype integration guide and report which account, business, and market it can see. Use Sandbox data when setting up a new connection.",
         link: mcp,
       },
       {
@@ -285,6 +419,6 @@ export const helpGuides: HelpGuide[] = [
         body: "Use the web app to accept terms, connect payments, and authorize background delivery. Review launch status and the applicable approval steps before any live change. In Developer access, check token expiry and last use, then revoke the token when you’re finished.",
       },
     ],
-    next: [mcp, protocol, guide("Connect an existing product with the Bridge", "connect-a-product")],
+    next: [developer, mcp, protocol, guide("Connect an existing product with the Bridge", "connect-a-product")],
   },
 ];
